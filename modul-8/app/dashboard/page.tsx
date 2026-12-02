@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import Link from "next/link";
 import { logoutAction } from "@/actions/auth";
 
 export default async function DashboardPage() {
@@ -23,14 +24,22 @@ export default async function DashboardPage() {
             </h1>
           </div>
 
-          <form action={logoutAction}>
-            <button
-              type="submit"
-              className="bg-red-600 hover:bg-red-700 text-white text-sm font-semibold px-4 py-2 rounded-lg cursor-pointer"
+          <div className="flex items-center gap-3">
+            <Link
+              href="/dashboard/profile"
+              className="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-4 py-2 rounded-lg"
             >
-              Keluar (Logout)
-            </button>
-          </form>
+              Profil Saya
+            </Link>
+            <form action={logoutAction}>
+              <button
+                type="submit"
+                className="bg-red-600 hover:bg-red-700 text-white text-sm font-semibold px-4 py-2 rounded-lg cursor-pointer"
+              >
+                Keluar (Logout)
+              </button>
+            </form>
+          </div>
         </div>
 
         <div className="bg-slate-50 rounded-lg p-5 border border-slate-200 space-y-2 text-sm text-slate-700">

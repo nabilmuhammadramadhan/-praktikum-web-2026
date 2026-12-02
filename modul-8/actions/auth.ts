@@ -10,11 +10,12 @@ export async function registerAction(
   formData: FormData
 ) {
   const name = formData.get("name") as string;
+  const nimInput = formData.get("nim") as string | null;
   const email = formData.get("email") as string;
   const password = formData.get("password") as string;
 
   if (!name || !email || !password) {
-    return { error: "Semua kolom wajib diisi!" };
+    return { error: "Nama, email, dan password wajib diisi!" };
   }
 
   if (password.length < 6) {
@@ -27,9 +28,15 @@ export async function registerAction(
   }
 
   const hashedPassword = await bcrypt.hash(password, 10);
+  const nim = nimInput && nimInput.trim() !== "" ? nimInput.trim() : null;
 
   await prisma.user.create({
-    data: { name, email, password: hashedPassword },
+    data: {
+      name,
+      nim,
+      email,
+      password: hashedPassword,
+    },
   });
 
   redirect("/login");
@@ -59,6 +66,7 @@ export async function loginAction(
   const sessionPayload = JSON.stringify({
     id: user.id,
     name: user.name,
+    nim: user.nim,
     email: user.email,
     role: user.role,
     loginAt: new Date().toISOString(),
